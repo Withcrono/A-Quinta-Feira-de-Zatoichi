@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bjlksr1hjstdn"
+path="res://.godot/imported/continuar.mp3-e3fdfa9d012e8958e1544c4b04e69559.mp3str"
+
+[deps]
+
+source_file="res://generalAssets/menu audio/continuar.mp3"
+dest_files=["res://.godot/imported/continuar.mp3-e3fdfa9d012e8958e1544c4b04e69559.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

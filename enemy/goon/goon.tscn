@@ -1,0 +1,172 @@
+[gd_scene load_steps=24 format=3 uid="uid://bfoys4ooe1l2q"]
+
+[ext_resource type="Script" uid="uid://4g61pfwa780u" path="res://enemy/goon/goon.gd" id="1_i5y4f"]
+[ext_resource type="Texture2D" uid="uid://cuw6md17nqbo3" path="res://enemy/goon/capanga_galta.png" id="1_muy3g"]
+[ext_resource type="Texture2D" uid="uid://bbke7k8rwoed6" path="res://enemy/goon/capanga_gaataque.png" id="2_i5y4f"]
+[ext_resource type="Texture2D" uid="uid://dfqwppxh1cfwi" path="res://enemy/goon/capanga_gbaixa.png" id="3_rf7bh"]
+[ext_resource type="Texture2D" uid="uid://b4olq03c7vifb" path="res://enemy/goon/capanga_gbataque.png" id="4_7xjf7"]
+[ext_resource type="Texture2D" uid="uid://b86lu86n2r2d" path="res://enemy/goon/capanga_defesa.png" id="5_x8jsj"]
+[ext_resource type="Texture2D" uid="uid://dsa4xdnwjutrt" path="res://enemy/goon/capanga_idle.png" id="6_jmdpd"]
+[ext_resource type="AudioStream" uid="uid://cas45se7mmv1m" path="res://enemy/baseAssets/step_cloth1.ogg" id="8_7xjf7"]
+[ext_resource type="Texture2D" uid="uid://b8beb7ptyjqr2" path="res://enemy/goon/capanga_morte1.png" id="8_34o4u"]
+[ext_resource type="Texture2D" uid="uid://b60ahon47scqy" path="res://enemy/goon/capanga_morte2.png" id="9_8m7m5"]
+[ext_resource type="AudioStream" uid="uid://bf0ac657k06wa" path="res://enemy/baseAssets/step_lth1.ogg" id="9_x8jsj"]
+[ext_resource type="AudioStream" uid="uid://cgwjjw28ni2t7" path="res://enemy/goon/audio/Socapex - small knock.wav" id="10_pc0vu"]
+[ext_resource type="AudioStream" uid="uid://cqprwniqd2x2q" path="res://enemy/goon/audio/morte.mp3" id="11_jmdpd"]
+[ext_resource type="AudioStream" uid="uid://chg3gu80hnhac" path="res://enemy/goon/audio/Socapex - new_hits_2.wav" id="12_pc0vu"]
+[ext_resource type="AudioStream" uid="uid://dy1248kj07bhs" path="res://enemy/goon/audio/Human_Good_03.mp3" id="13_uecf6"]
+[ext_resource type="AudioStream" uid="uid://dbjbaopxvktng" path="res://enemy/goon/audio/Human_Good_05.mp3" id="14_0b10b"]
+[ext_resource type="AudioStream" uid="uid://cgm1544fqqcre" path="res://enemy/goon/audio/swing3.wav" id="15_34o4u"]
+[ext_resource type="AudioStream" uid="uid://dkpa280uqvc6p" path="res://enemy/goon/audio/1yell4.wav" id="18_83fcu"]
+[ext_resource type="AudioStream" uid="uid://b8gh07nobt4fn" path="res://enemy/goon/audio/1yell8.wav" id="19_3s2qo"]
+[ext_resource type="AudioStream" uid="uid://bwfuywguinm0t" path="res://enemy/baseAssets/fall.wav" id="20_oiub6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ks7jt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pc0vu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_muy3g")
+}],
+"loop": true,
+"name": &"alta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_muy3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i5y4f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_muy3g")
+}],
+"loop": false,
+"name": &"alta_ataque",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_rf7bh")
+}],
+"loop": true,
+"name": &"baixa",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_rf7bh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7xjf7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rf7bh")
+}],
+"loop": false,
+"name": &"baixa_ataque",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_x8jsj")
+}],
+"loop": false,
+"name": &"defesa",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jmdpd")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("8_34o4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8m7m5")
+}],
+"loop": false,
+"name": &"morte",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5y4f"]
+
+[node name="goon" type="CharacterBody3D"]
+process_mode = 1
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_i5y4f")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+shape = SubResource("CapsuleShape3D_ks7jt")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00539547, 1.12163, -0.0482484)
+layers = 3
+gi_mode = 0
+pixel_size = 0.035
+billboard = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_pc0vu")
+animation = &"morte"
+autoplay = "idle"
+
+[node name="passo gbaixa" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("8_7xjf7")
+max_distance = 4.0
+
+[node name="passo galta" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("9_x8jsj")
+max_distance = 4.0
+
+[node name="defesa" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("10_pc0vu")
+
+[node name="dano" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("12_pc0vu")
+
+[node name="ataque alta" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("13_uecf6")
+
+[node name="ataque baixa" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("14_0b10b")
+
+[node name="ataque" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("15_34o4u")
+
+[node name="morto1" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("11_jmdpd")
+
+[node name="morto2" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("18_83fcu")
+
+[node name="morto3" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("19_3s2qo")
+
+[node name="cair" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("20_oiub6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)
+shape = SubResource("BoxShape3D_i5y4f")

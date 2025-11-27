@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cnrt6sle4ruj3"
+path="res://.godot/imported/seguir.mp3-776649ae9d594888b542bf04283caf14.mp3str"
+
+[deps]
+
+source_file="res://generalAssets/menu audio/seguir.mp3"
+dest_files=["res://.godot/imported/seguir.mp3-776649ae9d594888b542bf04283caf14.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

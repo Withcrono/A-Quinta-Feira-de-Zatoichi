@@ -1,0 +1,217 @@
+[gd_scene load_steps=2 format=3 uid="uid://2fovpawpulkp"]
+
+[ext_resource type="Script" uid="uid://btfbs2navcyau" path="res://levels/tutorial/tutorial_legenda.gd" id="1_5qws7"]
+
+[node name="tutorial legenda" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5qws7")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.79
+anchor_right = 0.5
+anchor_bottom = 0.79
+offset_left = -512.0
+offset_top = -23.92
+offset_right = 512.0
+offset_bottom = 24.08
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="leg 1" type="RichTextLabel" parent="Panel"]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Ah ótimo, me mandaram outro fracote para treinar."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 2" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Como você não consegue ver bem, é bom deixar com que os inimigos venham até você."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 3" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Mas isso não significa que você deve ficar parado. "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 4" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 19
+text = "Você pode pressionar o direcional esquerdo para virar para esquerda, e o direito para virar para a direita. "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 5" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Se pressionar o direcional para baixo, você vira de costas. "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 6" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Sempre tente seguir o inimigo, nunca o mostre suas costas."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 7" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "É importante que você preste atenção em sua guarda,"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 8" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "segure o botão direcional superior para levantar sua guarda."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 9" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 28
+text = "Você só pode atacar oponentes que estejam com a guarda oposta a sua."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 10" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 26
+text = "E só pode se defender de oponentes que estejam com a mesma guarda que a sua."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 11" type="RichTextLabel" parent="Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -24.0
+offset_right = 512.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 19
+text = "Falando em se defender, em combate é mais importante você saber receber um golpe do que saber dar um golpe.
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 12" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 26
+text = "Pressione o botão de ação da esquerda ou o superior para se defender."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 13" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 20
+text = "Você não pode ficar se defendendo para sempre, se segurar o botão por muito tempo você ficará cansado e exposto para ataques."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 14" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 22
+text = "Se um oponente atacar de suas costas, você não precisa prestar atenção em sua guarda. "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 15" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Ao se virar você pode bloquear independentemente da guarda."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 16" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Para atacar, pressione o botão de ação da direita ou o inferior."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 17" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 27
+text = "Se você estiver com a mesma guarda do oponente ele irá bloquear seu golpe, "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 18" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 24
+text = "por isso sempre preste atenção nos sons que um oponente faz ao trocar de guarda."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 19" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Sempre que você receber um golpe, você ficará mais ofegante."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="leg 20" type="RichTextLabel" parent="Panel"]
+visible = false
+offset_right = 1024.0
+offset_bottom = 48.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Você pode receber até três golpes antes de morrer."
+horizontal_alignment = 1
+vertical_alignment = 1

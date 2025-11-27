@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3 uid="uid://cce3ttjya0oop"]
+
+[ext_resource type="Script" uid="uid://cjmgp41fdwpmy" path="res://levels/lvl_medio/med1/med_1_end.gd" id="1_lp2e7"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lp2e7")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+position = Vector2(576, 432)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-592, 232, 592, 232, 592, -448, -592, -448)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 1136.0
+offset_bottom = 568.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 40
+text = "Zatoichi rapidamente lida com o grupo de bandidos, e então calmamente retoma seu caminho à cidade."
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -56.0
+offset_right = 64.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Continuar"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

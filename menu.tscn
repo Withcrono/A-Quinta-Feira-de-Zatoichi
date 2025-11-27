@@ -1,0 +1,139 @@
+[gd_scene load_steps=9 format=3 uid="uid://cknfxe5gqjtj"]
+
+[ext_resource type="Script" uid="uid://cpuil6d11uj1h" path="res://menu.gd" id="1_lti8b"]
+[ext_resource type="Texture2D" uid="uid://ba4pf8mnu0kxx" path="res://generalAssets/logo.png" id="2_ouk20"]
+[ext_resource type="AudioStream" uid="uid://bjlksr1hjstdn" path="res://generalAssets/menu audio/continuar.mp3" id="3_l48gv"]
+[ext_resource type="AudioStream" uid="uid://dsl70hwbjxbag" path="res://generalAssets/menu audio/iniciar.mp3" id="4_ecwwl"]
+[ext_resource type="AudioStream" uid="uid://bw7qidd47dfd3" path="res://generalAssets/menu audio/sair.mp3" id="5_kk3ma"]
+[ext_resource type="AudioStream" uid="uid://dabb8fp3ybhpm" path="res://generalAssets/menu audio/treinamento.mp3" id="6_nrnbx"]
+[ext_resource type="AudioStream" uid="uid://dw52bvvjuivi4" path="res://generalAssets/menu audio/Melody-L1-ErHu (majadroid).mp3" id="7_ecwwl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mae5d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ouk20")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="menu" type="Control"]
+self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 3
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.556
+offset_top = 108.0
+offset_bottom = 71.712
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_lti8b")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-592, 232, 592, 232, 592, -448, -592, -448)
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.0
+offset_top = -154.0
+offset_right = 154.0
+offset_bottom = 154.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="Control" type="Control" parent="GridContainer"]
+layout_mode = 2
+
+[node name="iniciar" type="Button" parent="GridContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+focus_neighbor_left = NodePath("../treinar")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../continuar")
+focus_neighbor_bottom = NodePath("../sair")
+theme_override_font_sizes/font_size = 24
+text = "Iniciar"
+
+[node name="Control2" type="Control" parent="GridContainer"]
+layout_mode = 2
+
+[node name="treinar" type="Button" parent="GridContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../iniciar")
+focus_neighbor_right = NodePath("../continuar")
+focus_neighbor_bottom = NodePath("../sair")
+theme_override_font_sizes/font_size = 24
+text = "Treinar"
+
+[node name="Control3" type="Control" parent="GridContainer"]
+layout_mode = 2
+
+[node name="continuar" type="Button" parent="GridContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+focus_neighbor_left = NodePath("../treinar")
+focus_neighbor_top = NodePath("../iniciar")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../sair")
+theme_override_font_sizes/font_size = 18
+text = "Continuar"
+
+[node name="Control4" type="Control" parent="GridContainer"]
+layout_mode = 2
+
+[node name="sair" type="Button" parent="GridContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+focus_neighbor_left = NodePath("../treinar")
+focus_neighbor_top = NodePath("../iniciar")
+focus_neighbor_right = NodePath("../continuar")
+focus_neighbor_bottom = NodePath(".")
+theme_override_font_sizes/font_size = 24
+text = "Sair"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -296)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_mae5d")
+
+[node name="continuar_audio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_l48gv")
+
+[node name="iniciar_audio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ecwwl")
+
+[node name="sair_audio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_kk3ma")
+
+[node name="treinamento_audio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_nrnbx")
+
+[node name="trilha" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ecwwl")
+volume_db = -10.0
+autoplay = true
+
+[connection signal="pressed" from="GridContainer/iniciar" to="." method="_on_iniciar_pressed"]
+[connection signal="pressed" from="GridContainer/treinar" to="." method="_on_treinar_pressed"]
+[connection signal="pressed" from="GridContainer/continuar" to="." method="_on_continuar_pressed"]
+[connection signal="pressed" from="GridContainer/sair" to="." method="_on_sair_pressed"]

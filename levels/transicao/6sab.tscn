@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d1x27yrgtrsmu"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+position = Vector2(576, 432)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-592, 232, 592, 232, 592, -448, -592, -448)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 1136.0
+offset_bottom = 568.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 40
+text = "Após ter sido contratado pela yakuza local, Zatoichi passa o dia todo caminhando até a cidade em que irá trabalhar.
+
+Durante o caminho, Zatoichi é encurralado por uma gangue de ladrões que acreditam que o cego seria um alvo fácil."
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -56.0
+offset_right = 64.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Iniciar"

@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3 uid="uid://dx7kx1nrt57ut"]
+
+[ext_resource type="Script" uid="uid://d4alsy6ibgjjg" path="res://levels/tutorial/narração.gd" id="1_5dxpi"]
+[ext_resource type="PackedScene" uid="uid://dvvdk86vmfyn" path="res://player/pause.tscn" id="2_f33o8"]
+[ext_resource type="AudioStream" uid="uid://drhr8nkvtfbda" path="res://levels/tutorial/narracao1.mp3" id="3_6a753"]
+[ext_resource type="AudioStream" uid="uid://cx50if1igf2im" path="res://levels/tutorial/narracao2.mp3" id="4_o4g1t"]
+[ext_resource type="AudioStream" uid="uid://cnrt6sle4ruj3" path="res://generalAssets/menu audio/seguir.mp3" id="5_mnbpa"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5dxpi")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+position = Vector2(576, 432)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-592, 232, 592, 232, 592, -448, -592, -448)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -308.0
+offset_right = 560.0
+offset_bottom = 244.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "Olá, vejo que esta é sua primeira vez jogando A Quinta-feira de Zatoichi, sendo assim, vou lhe dar uma leve explicação de como jogar.
+
+À esquerda de seu controle existem quatro botões em sinal de cruz, estes são chamados de direcionais e servem para movimentar seu personagem e para escolher opções diferentes em menus."
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -308.0
+offset_right = 560.0
+offset_bottom = 244.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 40
+text = "
+À direita, terá dois botões um ao lado do outro, ou dependendo de seu controle, terá quatro botões em sinal de cruz, estes são chamados de botões de ação. Além disso, no meio do controle existem dois botões menores, estes servem para pausar o jogo.
+
+Agora meu amigo irá o ensinar o básico de combate.
+"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 512.0
+offset_top = 592.0
+offset_right = 640.0
+offset_bottom = 630.0
+theme_override_font_sizes/font_size = 24
+text = "Continuar"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Pause" parent="CanvasLayer" instance=ExtResource("2_f33o8")]
+metadata/_edit_use_anchors_ = true
+
+[node name="narracao1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_6a753")
+
+[node name="narracao2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_o4g1t")
+
+[node name="continuar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_mnbpa")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

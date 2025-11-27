@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://cc1gu5m10pqqn"]
+
+[ext_resource type="Script" uid="uid://xim08by5x253" path="res://levels/lvl_facil/fac1/fac_1_title.gd" id="1_v4cwh"]
+[ext_resource type="PackedScene" uid="uid://dvvdk86vmfyn" path="res://player/pause.tscn" id="2_reks6"]
+[ext_resource type="AudioStream" uid="uid://ccw26cv88swxl" path="res://levels/lvl_facil/fac1/fac1_title.mp3" id="3_b4hgu"]
+[ext_resource type="AudioStream" uid="uid://cnrt6sle4ruj3" path="res://generalAssets/menu audio/seguir.mp3" id="4_pjobd"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v4cwh")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+position = Vector2(576, 432)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-592, 232, 592, 232, 592, -448, -592, -448)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 1136.0
+offset_bottom = 568.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 40
+text = "Após ter sido contratado pela yakuza local, Zatoichi passa o dia todo caminhando até a cidade em que irá trabalhar.
+
+Durante o caminho, Zatoichi é encurralado por uma gangue de ladrões que acreditam que o cego seria um alvo fácil."
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -56.0
+offset_right = 64.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Iniciar"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Pause" parent="CanvasLayer" instance=ExtResource("2_reks6")]
+metadata/_edit_use_anchors_ = true
+
+[node name="narracao" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_b4hgu")
+
+[node name="seguir" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_pjobd")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

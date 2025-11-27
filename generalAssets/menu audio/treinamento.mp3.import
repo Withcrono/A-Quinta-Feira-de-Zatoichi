@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dabb8fp3ybhpm"
+path="res://.godot/imported/treinamento.mp3-5ed1168ad7fe2fb0a974d9fdbb2cea91.mp3str"
+
+[deps]
+
+source_file="res://generalAssets/menu audio/treinamento.mp3"
+dest_files=["res://.godot/imported/treinamento.mp3-5ed1168ad7fe2fb0a974d9fdbb2cea91.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,352 @@
+[gd_scene load_steps=28 format=3 uid="uid://cxxhoay4s5pl0"]
+
+[ext_resource type="Script" uid="uid://ej8buubvq31m" path="res://player/ichi.gd" id="1_lwl4h"]
+[ext_resource type="Texture2D" uid="uid://dveqxsq42enm4" path="res://player/galta.png" id="2_fqjh3"]
+[ext_resource type="Texture2D" uid="uid://b7d056qrf82ko" path="res://player/gidle.png" id="2_x3t6w"]
+[ext_resource type="Texture2D" uid="uid://bcar7srmcl720" path="res://player/trans2.png" id="3_gkla6"]
+[ext_resource type="Texture2D" uid="uid://bm6tfrurxuxbw" path="res://player/coracao.png" id="4_e08ag"]
+[ext_resource type="Texture2D" uid="uid://lfqy880hh3j8" path="res://player/trans1.png" id="4_iioc1"]
+[ext_resource type="Texture2D" uid="uid://c7ba5u40qqmra" path="res://player/galta_defesa.png" id="5_27mq8"]
+[ext_resource type="AudioStream" uid="uid://castntx6fm8wf" path="res://player/audio/Cloth_02.wav" id="5_d0us7"]
+[ext_resource type="AudioStream" uid="uid://cget6mwa457o8" path="res://player/audio/swing3.wav" id="6_0h6u2"]
+[ext_resource type="Texture2D" uid="uid://bol3kwtmxmele" path="res://player/gidle_defesa.png" id="6_hiqx4"]
+[ext_resource type="AudioStream" uid="uid://ddd0y8i36uiul" path="res://player/audio/cloth.wav" id="7_sbl6t"]
+[ext_resource type="Texture2D" uid="uid://mltexrfv0hmy" path="res://player/galta_defesa1.png" id="8_d6ews"]
+[ext_resource type="AudioStream" uid="uid://b5f2c0m66de25" path="res://player/audio/sword_clash.1.ogg" id="8_svgjd"]
+[ext_resource type="Texture2D" uid="uid://cflkw37cbb0v3" path="res://player/galta_defesa2.png" id="9_pcf45"]
+[ext_resource type="Texture2D" uid="uid://ci3rl70q6gxdp" path="res://player/gidle_defesa1.png" id="10_lt131"]
+[ext_resource type="Texture2D" uid="uid://b8k8n34lknut8" path="res://player/gidle_defesa2.png" id="11_b7wsp"]
+[ext_resource type="AudioStream" uid="uid://xobofi4upvy3" path="res://player/audio/cansado.mp3" id="17_27mq8"]
+[ext_resource type="AudioStream" uid="uid://c5jp3lyny3wlw" path="res://player/audio/descansou.mp3" id="18_hiqx4"]
+[ext_resource type="AudioStream" uid="uid://c4spwlqmu751j" path="res://player/audio/2pvs.mp3" id="19_d6ews"]
+[ext_resource type="AudioStream" uid="uid://d2gim1eespilq" path="res://player/audio/1pv.mp3" id="20_pcf45"]
+[ext_resource type="AudioStream" uid="uid://bgmipj8ctwfe6" path="res://player/audio/dano.mp3" id="21_pcf45"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gkla6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fqjh3"]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": ExtResource("2_x3t6w")
+}, {
+"duration": 0.3,
+"texture": ExtResource("4_iioc1")
+}, {
+"duration": 0.3,
+"texture": ExtResource("3_gkla6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fqjh3")
+}],
+"loop": false,
+"name": &"alta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("3_gkla6")
+}, {
+"duration": 0.4,
+"texture": ExtResource("4_iioc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fqjh3")
+}],
+"loop": false,
+"name": &"ataque_alta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x3t6w")
+}, {
+"duration": 0.9,
+"texture": ExtResource("4_iioc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_x3t6w")
+}],
+"loop": false,
+"name": &"ataque_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_lt131")
+}],
+"loop": false,
+"name": &"cansado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("2_fqjh3")
+}, {
+"duration": 0.3,
+"texture": ExtResource("8_d6ews")
+}, {
+"duration": 0.3,
+"texture": ExtResource("9_pcf45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_27mq8")
+}],
+"loop": false,
+"name": &"defesa_trans_alta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("5_27mq8")
+}, {
+"duration": 0.3,
+"texture": ExtResource("9_pcf45")
+}, {
+"duration": 0.3,
+"texture": ExtResource("8_d6ews")
+}, {
+"duration": 0.2,
+"texture": ExtResource("2_fqjh3")
+}, {
+"duration": 0.2,
+"texture": ExtResource("3_gkla6")
+}, {
+"duration": 0.2,
+"texture": ExtResource("4_iioc1")
+}, {
+"duration": 0.1,
+"texture": ExtResource("2_x3t6w")
+}],
+"loop": false,
+"name": &"defesa_trans_alta_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("2_x3t6w")
+}, {
+"duration": 0.3,
+"texture": ExtResource("10_lt131")
+}, {
+"duration": 0.3,
+"texture": ExtResource("11_b7wsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hiqx4")
+}],
+"loop": false,
+"name": &"defesa_trans_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x3t6w")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fqjh3")
+}],
+"loop": true,
+"name": &"idle_alta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.3,
+"texture": ExtResource("2_fqjh3")
+}, {
+"duration": 0.3,
+"texture": ExtResource("3_gkla6")
+}, {
+"duration": 0.3,
+"texture": ExtResource("4_iioc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_x3t6w")
+}],
+"loop": false,
+"name": &"trans_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13wem"]
+atlas = ExtResource("4_e08ag")
+region = Rect2(0, 32, 64, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sot52"]
+atlas = ExtResource("4_e08ag")
+region = Rect2(0, 16, 64, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yj6pr"]
+atlas = ExtResource("4_e08ag")
+region = Rect2(0, 0, 64, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gkla6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13wem")
+}],
+"loop": false,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sot52")
+}],
+"loop": false,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yj6pr")
+}],
+"loop": false,
+"name": &"3",
+"speed": 5.0
+}]
+
+[node name="ichi" type="CharacterBody3D"]
+process_mode = 1
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_lwl4h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_gkla6")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+target_position = Vector3(0, 0, -3)
+collision_mask = 3
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Espada" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Espada"]
+texture_filter = 1
+position = Vector2(20, -296)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_fqjh3")
+animation = &"ataque_idle"
+autoplay = "idle"
+
+[node name="Vida" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -80.0
+offset_right = 128.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Vida"]
+texture_filter = 1
+position = Vector2(128, 44)
+scale = Vector2(4.5, 4.5)
+sprite_frames = SubResource("SpriteFrames_gkla6")
+animation = &"3"
+autoplay = "3"
+
+[node name="Morte" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Morte"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -24.0
+offset_right = 92.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Morte/Panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 107.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "Você Morreu"
+
+[node name="Guarda" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_d0us7")
+volume_db = 5.0
+bus = &"Sound effect"
+
+[node name="Atacar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_0h6u2")
+bus = &"Sound effect"
+
+[node name="Defender" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_sbl6t")
+volume_db = -5.0
+bus = &"Sound effect"
+
+[node name="Impacto" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_svgjd")
+bus = &"Sound effect"
+
+[node name="Cansado" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_27mq8")
+
+[node name="Descansou" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_hiqx4")
+
+[node name="2 de vida" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_d6ews")
+
+[node name="1 de vida" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_pcf45")
+
+[node name="dano" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_pcf45")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

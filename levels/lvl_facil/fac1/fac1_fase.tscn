@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7p7mcj56ln0v"]
+
+[ext_resource type="Script" uid="uid://ctab1wtm7qbe5" path="res://levels/lvl_facil/fac1/fac_1_fase.gd" id="1_3exns"]
+[ext_resource type="MeshLibrary" uid="uid://bda10i0vyiouk" path="res://levels/map assets/ground.tres" id="1_y5pn4"]
+[ext_resource type="PackedScene" uid="uid://cxxhoay4s5pl0" path="res://player/ichi.tscn" id="2_rknue"]
+[ext_resource type="PackedScene" uid="uid://bfoys4ooe1l2q" path="res://enemy/goon/goon.tscn" id="3_cousl"]
+[ext_resource type="PackedScene" uid="uid://dvvdk86vmfyn" path="res://player/pause.tscn" id="4_husif"]
+
+[sub_resource type="Environment" id="Environment_lgngo"]
+background_mode = 1
+ambient_light_color = Color(1, 1, 1, 1)
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.9
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+volumetric_fog_length = 1024.0
+
+[node name="Mundo" type="Node3D"]
+script = ExtResource("1_3exns")
+
+[node name="Mapa" type="Node3D" parent="."]
+
+[node name="grid" type="GridMap" parent="Mapa"]
+mesh_library = ExtResource("1_y5pn4")
+data = {
+"cells": PackedInt32Array(65535, 0, 0, 0, 65535, 0, 65535, 65535, 0, 1, 65535, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 65535, 1, 0, 65535, 65534, 0, 0, 65534, 0, 1, 65534, 0, 2, 65535, 0, 2, 0, 0, 2, 1, 0, 1, 2, 0, 0, 2, 0, 65535, 2, 0, 65534, 1, 0, 65534, 0, 0, 65534, 65535, 0, 65533, 65535, 0, 65533, 0, 0, 65533, 1, 0, 65534, 2, 0, 65535, 3, 0, 0, 3, 0, 1, 3, 0, 65534, 65534, 0, 65535, 65533, 0, 0, 65533, 0, 1, 65533, 0, 65534, 65533, 0, 65533, 65533, 0, 65533, 65534, 0, 65533, 2, 0, 65533, 3, 0, 65534, 3, 0, 2, 3, 0, 2, 2, 0, 3, 0, 0, 3, 1, 0, 3, 2, 0, 3, 3, 0, 3, 65535, 0, 3, 65534, 0, 3, 65533, 0, 2, 65533, 0, 2, 65534, 0)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Mapa"]
+environment = SubResource("Environment_lgngo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Mapa/WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, -0.0174174, 0.999848, 0, -0.999848, -0.0174174, 1, 3.08283, 1.00807)
+visible = false
+light_energy = 16.0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Mapa/WorldEnvironment"]
+transform = Transform3D(-4.37114e-08, -0.0174173, 0.999848, 0, 0.999848, 0.0174173, -1, 7.61335e-10, -4.37048e-08, 1, 2.08283, 1.00807)
+light_energy = 16.0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="Mapa/WorldEnvironment"]
+transform = Transform3D(-1, 1.52267e-09, -8.74095e-08, 0, 0.999848, 0.0174173, 8.74228e-08, 0.0174173, -0.999848, 1, 2.08283, 1.00807)
+light_energy = 16.0
+
+[node name="DirectionalLight3D4" type="DirectionalLight3D" parent="Mapa/WorldEnvironment"]
+transform = Transform3D(1.31134e-07, 0.0174173, -0.999848, 0, 0.999848, 0.0174173, 1, -2.284e-09, 1.31114e-07, 1, 2.08283, 1.00807)
+light_energy = 16.0
+
+[node name="DirectionalLight3D5" type="DirectionalLight3D" parent="Mapa/WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 0.999848, 0.0174173, 0, -0.0174173, 0.999848, 1, 2.08283, 1.00807)
+light_energy = 16.0
+
+[node name="ichi" parent="." instance=ExtResource("2_rknue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1)
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="goon4" parent="Enemies" instance=ExtResource("3_cousl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 7)
+
+[node name="goon2" parent="Enemies" instance=ExtResource("3_cousl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 1)
+
+[node name="goon" parent="Enemies" instance=ExtResource("3_cousl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -5)
+
+[node name="goon3" parent="Enemies" instance=ExtResource("3_cousl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Pause" parent="CanvasLayer" instance=ExtResource("4_husif")]
+metadata/_edit_use_anchors_ = true

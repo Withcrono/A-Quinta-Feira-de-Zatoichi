@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dw52bvvjuivi4"
+path="res://.godot/imported/Melody-L1-ErHu (majadroid).mp3-2440e0c53b803a77c5310acc76284a67.mp3str"
+
+[deps]
+
+source_file="res://generalAssets/menu audio/Melody-L1-ErHu (majadroid).mp3"
+dest_files=["res://.godot/imported/Melody-L1-ErHu (majadroid).mp3-2440e0c53b803a77c5310acc76284a67.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
